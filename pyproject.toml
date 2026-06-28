@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discopy-workflow"
+version = "0.1.0"
+description = "Compositional workflow pipelines via DisCoPy, with tracemalloc proof that categorical compilation beats naive JSON-DAG parsers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DisCoPy Workflow Contributors" }]
+keywords = ["discopy", "category-theory", "workflow", "dag", "compilation", "memory", "tracemalloc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = [
+    "discopy>=1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+viz = [
+    "matplotlib>=3.5",
+]
+
+[project.scripts]
+discopy-workflow = "discopy_workflow.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/example/discopy-workflow"
+Repository = "https://github.com/example/discopy-workflow"
+Issues = "https://github.com/example/discopy-workflow/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+discopy_workflow = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "benchmark: tracemalloc benchmark tests (may be slower)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]  # let formatter handle line length
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true

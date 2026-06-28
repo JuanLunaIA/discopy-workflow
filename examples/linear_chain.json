@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    {"id": "extract", "op": "load",   "inputs": []},
+    {"id": "t1",      "op": "step",   "inputs": ["extract"]},
+    {"id": "t2",      "op": "step",   "inputs": ["t1"]},
+    {"id": "t3",      "op": "step",   "inputs": ["t2"]},
+    {"id": "t4",      "op": "step",   "inputs": ["t3"]},
+    {"id": "t5",      "op": "step",   "inputs": ["t4"]},
+    {"id": "t6",      "op": "step",   "inputs": ["t5"]},
+    {"id": "t7",      "op": "step",   "inputs": ["t6"]},
+    {"id": "t8",      "op": "step",   "inputs": ["t7"]},
+    {"id": "load_",   "op": "step",   "inputs": ["t8"]}
+  ]
+}

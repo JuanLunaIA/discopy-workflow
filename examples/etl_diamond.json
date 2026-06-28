@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {"id": "load",   "op": "load",   "inputs": []},
+    {"id": "clean",  "op": "clean",  "inputs": ["load"]},
+    {"id": "feat_a", "op": "split_a","inputs": ["clean"]},
+    {"id": "feat_b", "op": "split_b","inputs": ["clean"]},
+    {"id": "model",  "op": "model",  "inputs": ["feat_a", "feat_b"]},
+    {"id": "score",  "op": "score",  "inputs": ["model"]},
+    {"id": "report", "op": "report", "inputs": ["score"]}
+  ]
+}
